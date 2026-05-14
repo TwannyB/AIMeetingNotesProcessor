@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meeting Notes Processor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main> <!--main content of the page-->
+    <h1>Meeting Notes Processor</h1> 
+    <p class="lede">Paste your raw meeting notes. Claude will produce a summary, action items, deadlines, and a draft follow-up email.</p>
+
+    <label for="notes" class="visually-hidden">Meeting notes</label>
+    <textarea id="notes" rows="10" placeholder="Paste meeting notes here&hellip;"></textarea>
+
+    <div class="actions">
+      <button id="analyze">Analyze</button>
+      <button id="example" class="secondary" type="button">Use Example Notes</button>
+      <span id="status" class="status" aria-live="polite"></span>
+    </div>
+
+    <div id="error" class="error" hidden></div>
+
+    <section id="results" hidden>
+      <article class="card">
+        <h2>Summary</h2>
+        <p id="summary"></p>
+      </article>
+
+      <article class="card">
+        <h2>Action Items</h2>
+        <ul id="action-items"></ul>
+      </article>
+
+      <article class="card">
+        <h2>Deadlines</h2>
+        <table id="deadlines-table">
+          <thead><tr><th>What</th><th>When</th></tr></thead>
+          <tbody id="deadlines"></tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>Follow-up Email</h2>
+        <p><strong>Subject:</strong> <span id="email-subject"></span></p>
+        <pre id="email-body"></pre>
+        <button id="copy-email" class="secondary">Copy email</button>
+      </article>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
